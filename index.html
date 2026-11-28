@@ -270,7 +270,7 @@ const S=[];const add=(...a)=>a.forEach(x=>S.push(x));
 const say=(w,x,e)=>({t:'say',w,x,e}),th=x=>({t:'think',x}),nar=x=>({t:'nar',x}),lab=id=>({t:'label',id}),cast=v=>({t:'cast',v}),bg=v=>({t:'bg',v}),bgm=v=>({t:'bgm',v}),date=x=>({t:'date',x}),go=to=>({t:'go',to}),rew=to=>({t:'rewind',to}),ver=v=>({t:'verdict',v}),msg=(w,x,img,del)=>({t:'msg',w,x,img,del}),chat=v=>({t:'chat',v}),chap=(x,r)=>({t:'chap',x,r}),sfx=v=>({t:'sfx',v});
 const SJ=x=>say('sanjini',x);
 add(lab('start'),chap('프롤로그','p'),bgm('sad'),bg('black'),date('12월 4일 (금)\n산지니 중학교 2학년 3반'),bg('desk_empty'),nar('텅 빈 책상.'),th('그날 내가 다르게 행동했더라면, 민수는 전학을 가지 않았을 텐데...'),
- {t:'part',x:'1부. 그날'},lab('p1'),chap('1부. 그날','p'),date('11월 6일 (금)\n체육대회 날'),bg('field'),bgm('sports'),cast([['donghyun','angry'],['minsu','surprised'],['minji','normal']]),
+ lab('p1'),chap('그날','p'),date('11월 6일 (금)\n체육대회 날'),bg('field'),bgm('sports'),cast([['donghyun','angry'],['minsu','surprised'],['minji','normal']]),
  say('donghyun','야! 김민수! 빨리 붙어!','angry'),say('minsu','어...?','surprised'),sfx('whistle'),nar('공격수가 민수를 빠르게 지나쳐 골을 넣는다.'),sfx('cheer'),say('enemy','와!!!!'),say('donghyun','아~ 뭐해~','angry'),say('minji','아 김민수 개짜증나...','angry'),nar('민수가 시무룩해진다.'),cast([['donghyun','normal'],['minsu','sad'],['minji','angry']]),
  date('같은 날 오후 3시\n교실'),bg('classroom'),bgm('tension'),cast([]),chat('reset'),msg('jihun','야~ 다들 이 사진 봐라~'),msg('jihun','','kick'),msg('taehee','아 개웃기네ㅋㅋㅋ'),msg('donghyun','하...'),msg('jeongbin','와 민수 이 XX 완전 자동문이네?'),msg('taehee','','ai'),msg('jihun','와ㅋㅋㅋㅋㅋ'),chat('off'),
  cast([['minsu','sad']]),nar('민수가 조용히 일어나 교실 밖으로 나간다.'),cast([['jeongbin','smile']]),say('jeongbin','아 민수 도망간다~','smile'),cast([]),bg('black'),bgm('sad'),
@@ -280,7 +280,7 @@ add(lab('start'),chap('프롤로그','p'),bgm('sad'),bg('black'),date('12월 4�
  cast([['sanjini','smile']]),{t:'say',w:'sanjini',x:'잠깐 너희들! 우정 모둠, 사랑 모둠, 성실 모둠, 배려 모둠! 내가 너희들에게 ‘다수결의 마법’을 걸었어!',solo:'잠깐! 내가 너에게 ‘선택의 마법’을 걸었어!'},
  {t:'say',w:'sanjini',x:'이 이야기의 주인공은 너희가 가장 많이 선택한 선택지대로 움직여. 함께 민수를 따돌림으로부터 보호해 주자.',solo:'이 이야기의 주인공은 네가 고른 선택지대로 움직여. 함께 민수를 따돌림으로부터 보호해 주자.'});
 // choice 1
-add({t:'part',x:'2부. 다시, 그날'},lab('c1pre'),chap('선택 ① 운동장','c1'),date('11월 6일 (금) 오후 1시\n운동장, 경기 직후'),bg('field'),bgm('tension'),cast([['minji','angry'],['minsu','sad']]),say('minji','아 김민수 개짜증나...','angry'),nar('민수는 고개를 숙인 채 운동장 구석에 서 있다. 주변 친구들은 힐끗 보고 지나간다.'),th('괜히 말 걸었다가 나까지 민지한테 찍히는 거 아냐...?'),
+add(lab('c1pre'),chap('선택 ① 운동장','c1'),date('11월 6일 (금) 오후 1시\n운동장, 경기 직후'),bg('field'),bgm('tension'),cast([['minji','angry'],['minsu','sad']]),say('minji','아 김민수 개짜증나...','angry'),nar('민수는 고개를 숙인 채 운동장 구석에 서 있다. 주변 친구들은 힐끗 보고 지나간다.'),th('괜히 말 걸었다가 나까지 민지한테 찍히는 거 아냐...?'),
  lab('c1'),cast([['minsu','sad'],['sanjini','normal']]),SJ('첫 번째 선택이야! 지금 민수 옆에 있는 건 너뿐이야. 어떻게 할래?'),
  {t:'choice',q:'선택 ① 민지가 민수를 탓하고 있어요.',o:[['A','“그러게, 민수 때문에 졌잖아.” 민지 말에 맞장구친다.','c1A'],['B','못 들은 척, 물을 마시러 간다.','c1B'],['C','민수에게 다가가 “괜찮아, 한 골 먹었다고 진 거 아니야.”라고 말을 건다.','c1C'],['D','민지에게 “너 말 너무 심하잖아!”라고 운동장이 울리게 소리친다.','c1D']]},
  lab('c1A'),cast([['minji','smile'],['minsu','sad']]),say('na','그러게, 민수 때문에 졌잖아.'),say('minji','그치? ㅋㅋ 쟤 때문에 다 망했어.','smile'),cast([['minji','smile']]),nar('민수가 말없이 자리를 뜬다.'),ver('wrong'),cast([['sanjini','sad']]),SJ('맞장구 한마디는 ‘다들 그렇게 생각한다’는 신호가 돼. 따돌림은 이런 작은 동의에서 시작해.'),rew('c1'),
@@ -329,7 +329,7 @@ add(lab('c5pre'),chap('선택 ⑤ 어른에게 알리기','c5'),date('11월 9일
  say('teacher','민수야, 말해 줘서 고마워. 이건 고자질이 아니라 도움 요청이야. 누가 알렸는지는 선생님이 비밀로 지킬게.','smile'),say('teacher','사진이 더 퍼지지 않게 먼저 조치하고, 학교폭력 절차에 따라 사실을 확인할 거야. 민수가 원하면 상담 선생님도 함께 만나자.','normal'),
  say('teacher','그리고 너, 친구 옆에 있어 줘서 고마워. 혼자 해결하려고 하지 않고 어른한테 와 준 게 제일 잘한 거야.','smile'),cast([['minsu','normal'],['teacher','smile']]),ver('right'),cast([['sanjini','smile']]),SJ('어른에게 알리는 건 친구를 벌주려는 게 아니라 지키려는 거야. 학교폭력 업무를 맡은 사람은 신고한 사람에 대한 비밀을 지켜야 하고, 직접 말하기 어렵다면 117이나 학교 신고함도 있어.'));
 // ending
-add(lab('end'),chap('3부. 12월 4일','end'),{t:'part',x:'3부. 12월 4일'},bg('black'),cast([]),date('12월 4일 (금)\n산지니 중학교 2학년 3반'),bg('desk_minsu'),bgm('ending'),cast([['minsu','smile']]),nar('1부 첫 장면과 같은 자리. 그러나 이번에는 책상이 비어 있지 않다.'),cast([]),bg('classroom'),
+add(lab('end'),chap('12월 4일','end'),bg('black'),cast([]),date('12월 4일 (금)\n산지니 중학교 2학년 3반'),bg('desk_minsu'),bgm('ending'),cast([['minsu','smile']]),nar('1부 첫 장면과 같은 자리. 그러나 이번에는 책상이 비어 있지 않다.'),cast([]),bg('classroom'),
  nar('쉬는 시간. 교실은 평소처럼 시끄럽다. 학교의 조치에 따라 지훈, 태희, 정빈은 민수에게 사과문을 썼다. 단톡방은 조용해졌다.'),nar('정빈과 태희는 아직 민수와 말을 섞지 않고, 지훈은 민수 쪽을 힐끗 보다가 시선을 피한다.'),
  cast([['donghyun','normal'],['seoyeon','normal'],['minsu','normal']]),say('donghyun','야, 국어 수행평가 모둠 발표 주제 정했냐?'),say('seoyeon','아직. ‘우리 동네 소개’ 어때?'),say('minsu','...나 PPT는 만들 수 있어.'),say('na','오, 좋다. 그럼 나는 자료 조사할게.'),say('donghyun','근데 이거 언제까지야?'),say('seoyeon','다음 주 수요일.'),say('donghyun','망했다...','sad'),
  cast([['donghyun','sad'],['seoyeon','smile'],['minsu','smile']]),nar('민수가 작게 웃는다. 정빈이 무심하게 민수 책상을 비켜 지나간다.'),cast([['minji','normal'],['minsu','surprised']]),say('minji','...저기, 김민수. 너 PPT 잘 만든다며? 우리 모둠 표지만 좀 봐 줄 수 있어?','normal'),say('minsu','...템플릿 하나 보내 줄게.','normal'),say('minji','...어. 고마워.','normal'),cast([['minji','normal'],['minsu','normal'],['donghyun','surprised']]),say('donghyun','야, 우리 모둠 거 먼저 해야지! 수요일까지라고!','surprised'),cast([['minsu','smile']]),
@@ -468,7 +468,7 @@ addEventListener('keydown',e=>{if(['Space','Enter','ArrowRight'].includes(e.code
 $('bSnd').onclick=()=>{muted=!muted;$('bSnd').textContent=muted?'소리 꺼짐':'소리 켜짐';if(mus)mus.gain.value=muted?0:.32;};
 $('bRef').onclick=()=>{$('refNow').innerHTML='';(R[curRef]||R.p).forEach(x=>{const li=document.createElement('li');li.textContent=x;$('refNow').appendChild(li);});$('refP').classList.add('show');};
 $('refAll').innerHTML=REFS.map(r=>`<li><span></span><br><a target="_blank" rel="noopener"></a></li>`).join('');$('refAll').querySelectorAll('li').forEach((li,i)=>{li.querySelector('span').textContent=REFS[i][0];const a=li.querySelector('a');a.href=REFS[i][1];a.textContent=decodeURI(REFS[i][1]);});
-const JUMPS=[['프롤로그','start'],['1부. 그날','p1'],['선택 ① 운동장','c1pre'],['선택 ② 단톡방','c2pre'],['선택 ③ 교실 밖으로','c3pre'],['선택 ④ 궤변에 맞서기','c4pre'],['선택 ⑤ 어른에게 알리기','c5pre'],['3부. 엔딩','end']];
+const JUMPS=[['프롤로그','start'],['그날','p1'],['선택 ① 운동장','c1pre'],['선택 ② 단톡방','c2pre'],['선택 ③ 교실 밖으로','c3pre'],['선택 ④ 궤변에 맞서기','c4pre'],['선택 ⑤ 어른에게 알리기','c5pre'],['엔딩','end']];
 $('jumps').innerHTML=JUMPS.map(j=>`<button class="btn ghost" data-j="${j[1]}">${j[0]}</button>`).join('');
 $('jumps').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('menuP').classList.remove('show');jump(b.dataset.j);});
 $('bMenu').onclick=()=>$('menuP').classList.add('show');
