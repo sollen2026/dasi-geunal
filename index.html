@@ -2,7 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="다시, 그날">
+<meta name="theme-color" content="#14161a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>다시, 그날</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -125,6 +132,13 @@ html,body{margin:0;height:100%;background:var(--house);color:var(--ink);font:16p
 #title h1{font:110px/1 'Jua',sans-serif;color:#fff;margin:0;text-shadow:0 6px 0 rgba(0,0,0,.35)}
 #title .sub{font:32px 'Jua',sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4)}
 #title .row{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;justify-content:center}
+#fsHelp{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.6);display:none;place-items:center;padding:16px}
+#fsHelp.show{display:grid}
+#fsHelp .in{background:#fffdf6;border-radius:18px;padding:22px 24px;max-width:460px;width:100%;font:17px/1.6 'Noto Sans KR',sans-serif;color:#22252b;max-height:90vh;overflow:auto}
+#fsHelp h3{margin:0 0 10px;font:24px 'Jua',sans-serif}
+#fsHelp ol{margin:6px 0 14px;padding-left:22px}
+#fsHelp li{margin:4px 0}
+#fsHelp .btn{font-size:20px;padding:10px 26px}
 #title .note{color:#fff;font-size:21px;opacity:.9;max-width:760px}
 #end{background:rgba(255,253,246,.97);display:none;padding:40px 70px}
 #end h1{font:60px 'Jua',sans-serif;margin:0}
@@ -147,6 +161,7 @@ html,body{margin:0;height:100%;background:var(--house);color:var(--ink);font:16p
 </style>
 </head>
 <body>
+<div id="fsHelp"><div class="in"><h3>전체화면으로 보는 방법</h3><div id="fsBody"></div><button class="btn" id="fsClose">확인</button></div></div>
 <div id="rot">휴대폰을 가로로 돌리면 더 크게 볼 수 있어요</div>
 <div id="wrap"><div id="stage">
   <div id="bg" class="layer"></div>
@@ -461,10 +476,16 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.p
 function jump(id){Q=[];$('choice').classList.remove('bm');clearInterval(typing);typing=null;$('choice').classList.remove('show');$('end').style.display='none';hideCard();$('phone').classList.remove('show');$('msgs').innerHTML='';drawCast([]);busy=false;waiting=null;
  const prev=S.slice(0,L[id]);const lastBg=[...prev].reverse().find(s=>s.t==='bg');const lastM=[...prev].reverse().find(s=>s.t==='bgm');const lastC=[...prev].reverse().find(s=>s.t==='chap');if(lastC){$('chap').textContent=lastC.x;curRef=lastC.r;}if(lastBg)setBg(lastBg.v);if(lastM)playBgm(lastM.v);pc=L[id];run();}
 function start(m){mode=m;initAudio();$('title').style.display='none';if(document.activeElement)document.activeElement.blur();Q=[];pc=0;run();}
-function toggleFull(){const d=document,el=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);}else{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>alertFull());}}catch(e){alertFull();}}
-function alertFull(){const t=$('goFull');if(t)t.textContent='이 화면에서는 전체화면이 막혀 있어요 (F11 키를 눌러 보세요)';}
+function toggleFull(){const d=document,el=d.documentElement;const req=el.requestFullscreen||el.webkitRequestFullscreen;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return;}if(!req){fsHelp();return;}try{const r=req.call(el);if(r&&r.catch)r.catch(()=>fsHelp());}catch(e){fsHelp();}}
+function fsHelp(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),inFrame=window.self!==window.top,site='https://sollen2026.github.io/dasi-geunal/';let h='';
+if(inFrame)h+=`<p>지금 화면은 다른 페이지 안에 들어 있어서 전체화면이 막혀 있어요. 먼저 게임 주소를 새 창으로 열어 주세요.</p><p><a href="${site}" target="_blank" rel="noopener">${site}</a></p>`;
+if(ios)h+=`<p><b>아이폰·아이패드</b>는 사파리에서 전체화면 버튼이 지원되지 않아요. 대신 앱처럼 설치하면 주소창 없이 꽉 찬 화면으로 열려요.</p><ol><li>사파리로 게임 주소를 열어요.</li><li>아래쪽 <b>공유 버튼(□↑)</b>을 눌러요.</li><li><b>홈 화면에 추가</b>를 누르고 <b>추가</b>를 눌러요.</li><li>홈 화면에 생긴 <b>다시, 그날</b> 아이콘으로 실행해요.</li><li>휴대폰을 <b>가로로</b> 돌려요.</li></ol>`;
+else h+=`<p><b>안드로이드</b>는 크롬에서 열면 전체화면 버튼이 작동해요. 그래도 안 되면 앱처럼 설치해 보세요.</p><ol><li>크롬 오른쪽 위 <b>⋮ 메뉴</b>를 눌러요.</li><li><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 눌러요.</li><li>홈 화면에 생긴 <b>다시, 그날</b> 아이콘으로 실행하고, 휴대폰을 <b>가로로</b> 돌려요.</li></ol><p>컴퓨터에서는 키보드 <b>F11</b>을 눌러도 돼요.</p>`;
+$('fsBody').innerHTML=h;$('fsHelp').classList.add('show');}
 function syncFull(){const on=!!(document.fullscreenElement||document.webkitFullscreenElement);$('bFull').textContent=on?'전체화면 끄기':'전체화면';const t=$('goFull');if(t)t.textContent=on?'⛶ 전체화면 끄기':'⛶ 전체화면으로 보기';setTimeout(()=>window.dispatchEvent(new Event('resize')),150);}
 document.addEventListener('fullscreenchange',syncFull);document.addEventListener('webkitfullscreenchange',syncFull);
+if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone){$('bFull').style.display='none';$('goFull').style.display='none';}
+$('fsClose').onclick=e=>{e.stopPropagation();$('fsHelp').classList.remove('show');};$('fsHelp').onclick=e=>{e.stopPropagation();if(e.target.id==='fsHelp')$('fsHelp').classList.remove('show');};
 $('bFull').onclick=e=>{e.stopPropagation();toggleFull();};$('goFull').onclick=e=>{e.stopPropagation();toggleFull();};
 $('goVote').onclick=()=>start('vote');$('goSolo').onclick=()=>start('solo');
 $('again').onclick=()=>{$('end').style.display='none';jump('start');};
