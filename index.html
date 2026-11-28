@@ -272,11 +272,11 @@ const SJ=x=>say('sanjini',x);
 add(lab('start'),chap('프롤로그','p'),bgm('sad'),bg('black'),date('12월 4일 (금)\n산지니 중학교 2학년 3반'),bg('desk_empty'),nar('텅 빈 책상.'),th('그날 내가 다르게 행동했더라면, 민수는 전학을 가지 않았을 텐데...'),
  {t:'part',x:'1부. 그날'},lab('p1'),chap('1부. 그날','p'),date('11월 6일 (금)\n체육대회 날'),bg('field'),bgm('sports'),cast([['donghyun','angry'],['minsu','surprised'],['minji','normal']]),
  say('donghyun','야! 김민수! 빨리 붙어!','angry'),say('minsu','어...?','surprised'),sfx('whistle'),nar('공격수가 민수를 빠르게 지나쳐 골을 넣는다.'),sfx('cheer'),say('enemy','와!!!!'),say('donghyun','아~ 뭐해~','angry'),say('minji','아 김민수 개짜증나...','angry'),nar('민수가 시무룩해진다.'),cast([['donghyun','normal'],['minsu','sad'],['minji','angry']]),
- date('같은 날 오후 3시\n교실'),bg('classroom'),bgm('tension'),cast([]),chat('reset'),msg('jihun','야~ 다들 DM 봐라~'),msg('jihun','','kick'),msg('taehee','아 개웃기네ㅋㅋㅋ'),msg('donghyun','하...'),msg('jeongbin','와 민수 이 XX 완전 자동문이네?'),msg('taehee','','ai'),msg('jihun','와ㅋㅋㅋㅋㅋ'),chat('off'),
+ date('같은 날 오후 3시\n교실'),bg('classroom'),bgm('tension'),cast([]),chat('reset'),msg('jihun','야~ 다들 이 사진 봐라~'),msg('jihun','','kick'),msg('taehee','아 개웃기네ㅋㅋㅋ'),msg('donghyun','하...'),msg('jeongbin','와 민수 이 XX 완전 자동문이네?'),msg('taehee','','ai'),msg('jihun','와ㅋㅋㅋㅋㅋ'),chat('off'),
  cast([['minsu','sad']]),nar('민수가 조용히 일어나 교실 밖으로 나간다.'),cast([['jeongbin','smile']]),say('jeongbin','아 민수 도망간다~','smile'),cast([]),bg('black'),bgm('sad'),
  nar('이날 이후 친구들은 서서히 민수를 따돌리기 시작했다. 반 친구들 중 아무도 민수를 도와주지 않았고, 민수는 전학을 갔다.'),bg('desk_empty'),say('unk','혹시 그날 민수를 도와주지 않은 것을 후회하고 있니?'),say('na','??? 뭐야, 누구야?'),
  bg('magic'),bgm('mystic'),sfx('magic'),cast([['sanjini','smile']]),SJ('나는 산지니 중학교의 마스코트 산지니야. 네가 원한다면 내가 그날로 시간을 되돌려 줄 수 있어.'),th('(XX하네)'),say('sanjini','너 방금 (XX하네)라고 생각했지?','angry'),say('na','(뜨끔) 근데... 진짜로 시간을 돌릴 수 있어?'),say('sanjini','당연하지! 어디 보자... 주문을 어디에 적어 놨더라...','normal'),th('진짜 과거로 돌아간다면, 민수를 도와주고 싶다.'),say('sanjini','자, 그럼 과거로 돌아갑니다! 수리수리 마수리 시간아 돌아가라, 얍!','smile'),
- {t:'flash'},sfx('rewind'),bg('black'),cast([]),say('na','어...! (정신을 잃는다)'),bg('field'),bgm('daily'),say('na','어? 여기는?'),{t:'cap',x:'당신은 체육대회 날로 돌아왔습니다.\n민수를 도와 따돌림에서 벗어나게끔 하세요.'},
+ {t:'flash'},sfx('rewind'),bg('black'),cast([]),say('na','어...! (정신을 잃는다)'),bg('field'),bgm('daily'),say('na','어? 여기는?'),{t:'cap',x:'당신은 체육대회 날로 돌아왔습니다.\n민수가 따돌림을 당하지 않도록 도와주세요.'},
  cast([['sanjini','smile']]),{t:'say',w:'sanjini',x:'잠깐 너희들! 우정 모둠, 사랑 모둠, 성실 모둠, 배려 모둠! 내가 너희들에게 ‘다수결의 마법’을 걸었어!',solo:'잠깐! 내가 너에게 ‘선택의 마법’을 걸었어!'},
  {t:'say',w:'sanjini',x:'이 이야기의 주인공은 너희가 가장 많이 선택한 선택지대로 움직여. 함께 민수를 따돌림으로부터 보호해 주자.',solo:'이 이야기의 주인공은 네가 고른 선택지대로 움직여. 함께 민수를 따돌림으로부터 보호해 주자.'});
 // choice 1
@@ -288,7 +288,7 @@ add({t:'part',x:'2부. 다시, 그날'},lab('c1pre'),chap('선택 ① 운동장'
  lab('c1D'),cast([['minji','angry'],['minsu','surprised']]),say('na','너 말 너무 심하잖아!'),say('minji','뭐래? 너 뭔데? 너도 김민수랑 똑같네.','angry'),nar('주변 시선이 모두 민수에게 쏠린다. 민수가 더 난처해한다.'),ver('wrong'),cast([['sanjini','normal']]),SJ('마음은 좋아! 그런데 큰소리로 싸우면 민수가 더 주목받고, 너도 다칠 수 있어. 용기는 목소리 크기가 아니라 방향이야.'),rew('c1'),
  lab('c1C'),cast([['minsu','sad']]),say('na','민수야, 괜찮아. 한 골 먹었다고 진 거 아니야. 우리 다 같이 진 거지. 동현이도 아까 공 놓쳤잖아.'),say('minsu','...응. 고마워.','normal'),nar('민지가 “흥” 하고 돌아선다. 아무 일도 일어나지 않는다.'),ver('right'),cast([['minsu','smile'],['sanjini','smile']]),SJ('좋아! 봐, 아무 일도 안 일어났지? 걱정했던 것만큼 큰일이 아니었어. 그리고 민수는 ‘나 혼자가 아니구나’ 하고 느꼈을 거야.'));
 // choice 2
-add(lab('c2pre'),chap('선택 ② 단톡방','c2'),date('같은 날 오후 3시\n교실'),bg('classroom'),bgm('tension'),cast([]),chat('reset'),msg('jihun','야~ 다들 DM 봐라~'),msg('jihun','','kick'),msg('taehee','아 개웃기네ㅋㅋㅋ'),msg('donghyun','하...'),msg('jeongbin','와 민수 이 XX 완전 자동문이네?'),msg('taehee','','ai'),msg('jihun','와ㅋㅋㅋㅋㅋ'),
+add(lab('c2pre'),chap('선택 ② 단톡방','c2'),date('같은 날 오후 3시\n교실'),bg('classroom'),bgm('tension'),cast([]),chat('reset'),msg('jihun','야~ 다들 이 사진 봐라~'),msg('jihun','','kick'),msg('taehee','아 개웃기네ㅋㅋㅋ'),msg('donghyun','하...'),msg('jeongbin','와 민수 이 XX 완전 자동문이네?'),msg('taehee','','ai'),msg('jihun','와ㅋㅋㅋㅋㅋ'),
  th('여기서 뭐라고 하면... 다음엔 내가 저 사진 주인공이 되는 거 아냐? 다들 웃는데 나만 진지하면 이상하잖아.'),lab('c2'),SJ('두 번째 선택! 단톡방에 민수 사진이 올라왔어.'),
  {t:'choice',q:'선택 ② 단톡방에 민수 사진이 올라왔어요.',o:[['A','“ㅋㅋㅋ” 하나만 친다. 다들 웃는데 혼자 안 웃으면 이상하니까.','c2A'],['B','조용히 단톡방을 나간다.','c2B'],['C','사진이 웃겨서 다른 반 친구에게도 보내 준다.','c2C'],['D','“이건 좀 아닌 듯. 사진 내리자.”라고 쓰고, 사진은 캡처해서 퍼뜨리지 않고 혼자 보관한다.','c2D']]},
  lab('c2A'),msg('na','ㅋㅋㅋ'),msg('taehee','ㅋㅋㅋㅋ 그치'),ver('wrong'),SJ('‘ㅋ’ 하나는 가볍지? 그런데 민수 입장에서는 웃은 사람이 한 명 더 늘어난 거야. 웃어 주는 관객이 있어야 놀림은 계속돼.'),rew('c2'),
